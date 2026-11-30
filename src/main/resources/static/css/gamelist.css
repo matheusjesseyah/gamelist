@@ -1,0 +1,591 @@
+@charset "UTF-8";
+
+/* Importa as fontes com estilo gamer. */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+/* Variáveis de cores: altere aqui para mudar o tema inteiro. */
+:root {
+    --fundo: #07070f;
+    --painel: rgba(20, 20, 38, 0.85);
+    --borda: #2c2c4a;
+    --roxo: #8b5cf6;
+    --ciano: #22d3ee;
+    --rosa: #f472b6;
+    --verde: #34d399;
+    --amarelo: #fbbf24;
+    --vermelho: #fb7185;
+    --texto: #f4f4f5;
+    --texto-suave: #a1a1c2;
+}
+
+/* ========== BASE ========== */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: 'Rajdhani', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* Luzes coloridas no fundo. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(34, 211, 238, 0.18), transparent 40%);
+}
+
+/* Grade animada no fundo. */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(139, 92, 246, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.09) 1px, transparent 1px);
+    background-size: 44px 44px;
+    animation: moverGrade 4s linear infinite;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', Arial, sans-serif;
+}
+
+h2 {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+}
+
+/* ========== CABEÇALHO ========== */
+
+.topo {
+    position: relative;
+    padding: 34px 0;
+    background: linear-gradient(135deg, rgba(25, 23, 46, 0.95), rgba(41, 32, 82, 0.85));
+}
+
+/* Linha neon que percorre a parte de baixo do cabeçalho. */
+.topo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--roxo), var(--ciano), var(--rosa), var(--roxo));
+    background-size: 200% 100%;
+    animation: correrLuz 3s linear infinite;
+}
+
+.topo h1 {
+    font-size: clamp(30px, 6vw, 46px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+}
+
+/* Texto com degradê e brilho. */
+.logo-texto {
+    background: linear-gradient(90deg, #fff, var(--ciano), var(--roxo));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.8));
+}
+
+.logo-icone {
+    display: inline-block;
+    animation: flutuar 2.5s ease-in-out infinite;
+}
+
+.topo p {
+    margin: 0;
+    color: var(--ciano);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ========== PAINEL DE ESTATÍSTICAS ========== */
+
+.estatistica {
+    height: 100%;
+    padding: 16px 20px;
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--cor, var(--roxo));
+    border-radius: 10px;
+    transition: 0.25s;
+}
+
+.estatistica:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px -4px var(--cor, var(--roxo));
+}
+
+.estatistica strong {
+    display: block;
+    font-family: 'Orbitron', Arial, sans-serif;
+    font-size: 30px;
+    color: var(--cor, var(--roxo));
+}
+
+.estatistica span {
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+/* ========== CARTÃO DO JOGO ========== */
+
+.game-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    animation: surgir 0.6s ease backwards;
+}
+
+/* Os cartões aparecem um depois do outro. */
+.row > div:nth-child(2) .game-card { animation-delay: 0.1s; }
+.row > div:nth-child(3) .game-card { animation-delay: 0.2s; }
+.row > div:nth-child(4) .game-card { animation-delay: 0.3s; }
+.row > div:nth-child(5) .game-card { animation-delay: 0.4s; }
+.row > div:nth-child(n+6) .game-card { animation-delay: 0.5s; }
+
+.game-card:hover {
+    transform: translateY(-10px) scale(1.015);
+    border-color: var(--roxo);
+    box-shadow:
+        0 0 25px rgba(139, 92, 246, 0.55),
+        0 0 60px rgba(34, 211, 238, 0.2);
+}
+
+/* Área da capa. */
+.capa-area {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+}
+
+/* Sombra na parte de baixo da capa. */
+.capa-area::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(14, 14, 28, 0.95), transparent 55%);
+}
+
+/* Reflexo de luz que passa pela capa. */
+.capa-area::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    z-index: 2;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+}
+
+.game-card:hover .capa-area::after {
+    left: 130%;
+    transition: left 0.7s;
+}
+
+.game-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.game-card:hover .game-cover {
+    transform: scale(1.1);
+}
+
+/* Espaço exibido quando o jogo não possui imagem. */
+.sem-capa {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(45deg, #1b1a30, #1b1a30 12px, #222140 12px, #222140 24px);
+    color: var(--texto-suave);
+    font-size: 55px;
+}
+
+.sem-capa span {
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* Selo com a nota sobre a capa. */
+.selo-nota {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    padding: 6px 12px;
+    font-family: 'Orbitron', Arial, sans-serif;
+    font-weight: 800;
+    color: var(--amarelo);
+    background: rgba(7, 7, 15, 0.85);
+    border: 1px solid var(--amarelo);
+    border-radius: 8px;
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.5);
+}
+
+/* Informações do jogo. */
+.game-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 20px;
+}
+
+.game-info h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+}
+
+.game-card:hover h3 {
+    color: var(--ciano);
+}
+
+/* Etiquetas de plataforma, gênero e ano. */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    padding: 2px 10px;
+    font-size: 14px;
+    color: #ddd6fe;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 6px;
+}
+
+/* Barra de nota (parecida com a barra de vida de um jogo). */
+.barra-titulo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--texto-suave);
+}
+
+.barra-nota {
+    height: 9px;
+    margin: 4px 0 16px;
+    overflow: hidden;
+    background: #27273f;
+    border-radius: 10px;
+}
+
+.barra-preenchida {
+    height: 100%;
+    background: linear-gradient(90deg, var(--roxo), var(--ciano));
+    box-shadow: 0 0 10px var(--ciano);
+    border-radius: 10px;
+    animation: encherBarra 1.2s ease;
+}
+
+/* Etiqueta do status: cada status tem uma cor. */
+.status-game {
+    --cor: var(--roxo);
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--cor);
+    border: 1px solid var(--cor);
+    border-radius: 20px;
+}
+
+/* Bolinha piscando ao lado do status. */
+.status-game::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cor);
+    box-shadow: 0 0 8px var(--cor);
+    animation: piscar 1.4s infinite;
+}
+
+.status-game[data-status="Quero jogar"] { --cor: var(--amarelo); }
+.status-game[data-status="Jogando"]     { --cor: var(--ciano); }
+.status-game[data-status="Concluído"]   { --cor: var(--verde); }
+.status-game[data-status="Abandonado"]  { --cor: var(--vermelho); }
+
+/* ========== BOTÕES ========== */
+
+.acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+/* Estilo comum a todos os botões. */
+.btn-game,
+.btn-editar,
+.btn-excluir,
+.btn-voltar {
+    padding: 10px 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+/* Botão principal. */
+.btn-game {
+    color: white;
+    border: none;
+    background: linear-gradient(90deg, #7c3aed, #0891b2, #7c3aed);
+    background-size: 200% 100%;
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.55);
+}
+
+.btn-game:hover,
+.btn-game:focus-visible,
+.btn-game:active {
+    color: white !important;
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(34, 211, 238, 0.75);
+}
+
+/* Botões de editar e excluir. */
+.btn-editar,
+.btn-excluir {
+    flex: 1;
+    background: transparent;
+}
+
+.btn-editar {
+    color: var(--ciano);
+    border: 1px solid var(--ciano);
+}
+
+.btn-editar:hover,
+.btn-editar:focus-visible,
+.btn-editar:active {
+    color: #07070f !important;
+    background: var(--ciano) !important;
+    border-color: var(--ciano) !important;
+    box-shadow: 0 0 20px var(--ciano);
+}
+
+.btn-excluir {
+    color: var(--vermelho);
+    border: 1px solid var(--vermelho);
+}
+
+.btn-excluir:hover,
+.btn-excluir:focus-visible,
+.btn-excluir:active {
+    color: #07070f !important;
+    background: var(--vermelho) !important;
+    border-color: var(--vermelho) !important;
+    box-shadow: 0 0 20px var(--vermelho);
+}
+
+/* Botão de voltar. */
+.btn-voltar {
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    background: #1f1f35;
+}
+
+.btn-voltar:hover,
+.btn-voltar:focus-visible {
+    color: white;
+    border-color: var(--roxo);
+    background: #2c2c4a;
+}
+
+/* ========== FORMULÁRIO ========== */
+
+.form-card {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 36px);
+    background: var(--painel);
+    border: 1px solid var(--roxo);
+    border-radius: 18px;
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+    animation: surgir 0.6s ease backwards;
+}
+
+.form-label {
+    color: var(--ciano);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.form-control,
+.form-select {
+    padding: 11px 14px;
+    color: white;
+    background-color: #12121f;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: white;
+    background-color: #17172a;
+    border-color: var(--ciano);
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
+}
+
+.form-control::placeholder {
+    color: #6b6b8f;
+}
+
+.form-select option {
+    color: white;
+    background-color: #17172a;
+}
+
+/* Pré-visualização da capa no formulário. */
+.preview-area {
+    position: sticky;
+    top: 20px;
+    text-align: center;
+}
+
+.preview-moldura {
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 2px solid var(--roxo);
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+}
+
+.preview-capa {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========== BIBLIOTECA VAZIA ========== */
+
+.mensagem-vazia {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--painel);
+    border: 2px dashed var(--roxo);
+    border-radius: 16px;
+    color: #c4b5fd;
+}
+
+.mensagem-vazia .icone {
+    font-size: 70px;
+    animation: flutuar 2.5s ease-in-out infinite;
+}
+
+/* ========== RODAPÉ ========== */
+
+.rodape {
+    margin-top: 30px;
+    padding: 24px;
+    text-align: center;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--borda);
+    letter-spacing: 1px;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+/* ========== ANIMAÇÕES ========== */
+
+@keyframes moverGrade {
+    to { background-position: 0 44px, 44px 0; }
+}
+
+@keyframes correrLuz {
+    to { background-position: 200% 0; }
+}
+
+@keyframes flutuar {
+    50% { transform: translateY(-8px) rotate(-6deg); }
+}
+
+@keyframes surgir {
+    from { opacity: 0; transform: translateY(35px); }
+}
+
+@keyframes encherBarra {
+    from { width: 0; }
+}
+
+@keyframes piscar {
+    50% { opacity: 0.3; }
+}
+
+/* Desliga as animações para quem prefere menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+

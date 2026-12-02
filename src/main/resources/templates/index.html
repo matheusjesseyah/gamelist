@@ -8,8 +8,7 @@
     <title>GameList | Minha Biblioteca</title>
 
     <!-- Importa o Bootstrap para auxiliar na organização dos elementos. -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Importa o arquivo de estilos do GameList. -->
     <link rel="stylesheet" th:href="@{/css/gamelist.css}">
@@ -46,6 +45,141 @@
             </a>
 
         </div>
+        <!--/*
+        <form class="row g-2 mb-3" method="get" th:action="@{/jogos}">
+
+            
+            <div class="col-12 col-sm-5 col-md-4">
+                <input type="search" name="busca" class="form-control" placeholder="Buscar por nome"
+                    th:value="${busca}">
+            </div>
+
+            
+            <div class="col-12 col-sm-4 col-md-3">
+                <select name="plataforma" class="form-select">
+
+                    <option value="">Todas as plataformas</option>
+
+                    <option value="PC" th:selected="${plataformaSelecionada == 'PC'}">
+                        PC
+                    </option>
+
+                    <option value="PlayStation 5" th:selected="${plataformaSelecionada == 'PlayStation 5'}">
+                        PlayStation 5
+                    </option>
+
+                    <option value="PlayStation 4" th:selected="${plataformaSelecionada == 'PlayStation 4'}">
+                        PlayStation 4
+                    </option>
+
+                    <option value="Xbox Series X" th:selected="${plataformaSelecionada == 'Xbox Series X'}">
+                        Xbox Series X
+                    </option>
+
+                    <option value="Xbox One" th:selected="${plataformaSelecionada == 'Xbox One'}">
+                        Xbox One
+                    </option>
+
+                    <option value="Nintendo Switch" th:selected="${plataformaSelecionada == 'Nintendo Switch'}">
+                        Nintendo Switch
+                    </option>
+
+                </select>
+            </div>
+
+            
+            <div class="col-auto">
+                <button class="btn-game" type="submit">
+                    Filtrar
+                </button>
+            </div>
+
+          
+
+        </form>
+*/-->
+
+        <form class="row g-2 mb-3 align-items-center" method="get" th:action="@{/jogos}">
+
+            <!-- Busca por nome -->
+            <div class="col-12 col-sm-6 col-md-3">
+                <input type="search" name="busca" class="form-control" placeholder="Buscar por nome"
+                    th:value="${busca}">
+            </div>
+
+            <!-- Filtro por plataforma -->
+            <div class="col-12 col-sm-6 col-md-3">
+                <select name="plataforma" class="form-select">
+
+                    <option value="">Todas as plataformas</option>
+
+                    <option value="PC" th:selected="${plataformaSelecionada == 'PC'}">
+                        PC
+                    </option>
+
+                    <option value="PlayStation 5" th:selected="${plataformaSelecionada == 'PlayStation 5'}">
+                        PlayStation 5
+                    </option>
+
+                    <option value="PlayStation 4" th:selected="${plataformaSelecionada == 'PlayStation 4'}">
+                        PlayStation 4
+                    </option>
+
+                    <option value="Xbox Series X" th:selected="${plataformaSelecionada == 'Xbox Series X'}">
+                        Xbox Series X
+                    </option>
+
+                    <option value="Xbox One" th:selected="${plataformaSelecionada == 'Xbox One'}">
+                        Xbox One
+                    </option>
+
+                    <option value="Nintendo Switch" th:selected="${plataformaSelecionada == 'Nintendo Switch'}">
+                        Nintendo Switch
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- Filtro por status -->
+            <div class="col-12 col-sm-6 col-md-2">
+                <select name="status" class="form-select">
+
+                    <option value="">Todos os status</option>
+
+                    <option value="Quero jogar" th:selected="${statusSelecionado == 'Quero jogar'}">
+                        Quero jogar
+                    </option>
+
+                    <option value="Jogando" th:selected="${statusSelecionado == 'Jogando'}">
+                        Jogando
+                    </option>
+
+                    <option value="Concluído" th:selected="${statusSelecionado == 'Concluído'}">
+                        Concluído
+                    </option>
+
+                    <option value="Abandonado" th:selected="${statusSelecionado == 'Abandonado'}">
+                        Abandonado
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- Botão Filtrar -->
+            <div class="col-auto d-flex align-items-center">
+                <button class="btn-game" type="submit">
+                    Filtrar
+                </button>
+            </div>
+
+            <!-- Botão Limpar -->
+            <div class="col-auto d-flex align-items-center">
+                <a th:href="@{/jogos}" class="btn btn-game">
+                    Limpar
+                </a>
+            </div>
+
+        </form>
 
         <!-- Painel de estatísticas: conta os jogos de cada status. -->
         <div class="row g-3 mb-4">
@@ -95,22 +229,18 @@
         <div class="row g-4">
 
             <!-- Percorre a lista de jogos recebida do Controller. -->
-            <div class="col-12 col-sm-6 col-lg-4"
-                 th:each="jogo : ${jogos}">
+            <div class="col-12 col-sm-6 col-lg-4" th:each="jogo : ${jogos}">
 
                 <div class="game-card">
 
                     <div class="capa-area">
 
                         <!-- Exibe a capa quando o jogo possui uma URL. -->
-                        <img th:if="${jogo.imagemUrl != null and !jogo.imagemUrl.isEmpty()}"
-                             th:src="${jogo.imagemUrl}"
-                             th:alt="${jogo.titulo}"
-                             class="game-cover">
+                        <img th:if="${jogo.imagemUrl != null and !jogo.imagemUrl.isEmpty()}" th:src="${jogo.imagemUrl}"
+                            th:alt="${jogo.titulo}" class="game-cover">
 
                         <!-- Exibe um espaço reservado quando não há imagem. -->
-                        <div th:unless="${jogo.imagemUrl != null and !jogo.imagemUrl.isEmpty()}"
-                             class="sem-capa">
+                        <div th:unless="${jogo.imagemUrl != null and !jogo.imagemUrl.isEmpty()}" class="sem-capa">
                             🎮
                             <span>Sem capa cadastrada</span>
                         </div>
@@ -142,28 +272,24 @@
 
                         <div class="barra-nota">
                             <div class="barra-preenchida"
-                                 th:style="|width: ${jogo.nota != null ? jogo.nota * 10 : 0}%|">
+                                th:style="|width: ${jogo.nota != null ? jogo.nota * 10 : 0}%|">
                             </div>
                         </div>
 
                         <!-- O atributo data-status define a cor da etiqueta no CSS. -->
-                        <span class="status-game"
-                              th:attr="data-status=${jogo.status}"
-                              th:text="${jogo.status}">
+                        <span class="status-game" th:attr="data-status=${jogo.status}" th:text="${jogo.status}">
                             Status
                         </span>
 
                         <!-- Botões de edição e exclusão. -->
                         <div class="acoes">
 
-                            <a th:href="@{/jogos/editar/{id}(id=${jogo.id})}"
-                               class="btn btn-editar">
+                            <a th:href="@{/jogos/editar/{id}(id=${jogo.id})}" class="btn btn-editar">
                                 Editar
                             </a>
 
-                            <a th:href="@{/jogos/excluir/{id}(id=${jogo.id})}"
-                               class="btn btn-excluir"
-                               onclick="return confirm('Deseja realmente excluir este jogo?')">
+                            <a th:href="@{/jogos/excluir/{id}(id=${jogo.id})}" class="btn btn-excluir"
+                                onclick="return confirm('Deseja realmente excluir este jogo?')">
                                 Excluir
                             </a>
 
@@ -184,4 +310,5 @@
     </footer>
 
 </body>
+
 </html>
